@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurboScan Predictive Maintenance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tachometer-alt"></i> TurboScan Engine Predictive Maintenance</h1>
+            <p>Fuel line scattering will practice analytics.</p>
+        </header>
+
+        
+        <div class="card full-width upload-section">
+            <h2><i class="fas fa-upload"></i> Upload Dataset</h2>
+            <div class="upload-container">
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop your CSV file here or click to browse</p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                    <button class="btn primary" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+                <div class="upload-info">
+                    <p><strong>Supported format:</strong> CSV file with machine data</p>
+                    <p><strong>Required columns:</strong> id, cycle, op1, op2, op3, s1-s21</p>
+                    <p><strong>Default dataset:</strong> Using NASA Turbofan Engine Degradation Simulation Data</p>
+                </div>
+            </div>
+            <div id="uploadStatus" class="upload-status"></div>
+            <div class="dataset-info">
+                <small id="datasetInfo">Currently using: Default NASA Dataset</small>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+
+            
+            <div class="card health-summary">
+                <h2>Overall Machine Health Summary</h2>
+                <div class="health-score-container">
+                    <div class="health-score" id="overallHealth">--</div>
+                    <div class="health-label" id="healthLabel">Select a machine to view health score</div>
+                </div>
+            </div>
+
+            
+            <div class="card machine-status">
+                <h2>Machine Status</h2>
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot unknown"></div>
+                    <span>Status: Select a machine</span>
+                </div>
+                <div class="machine-selector-container">
+                    <label for="machineSelector">Select Machine ID:</label>
+                    <select id="machineSelector" class="machine-selector">
+                        <option value="">Loading machines...</option>
+                    </select>
+                </div>
+                <div class="machine-details" id="machineDetails">
+                    <p><strong>Predicted RUL Trend:</strong> --</p>
+                    <p><strong>Danger Threshold:</strong> RUL = 80</p>
+                    <p><strong>Total Cycles:</strong> -- Cycles</p>
+                    <p><strong>Fail Soon:</strong> --</p>
+                    <p><strong>Current RUL:</strong> -- Cycles</p>
+                </div>
+            </div>
+
+            
+            <div class="card recommendations-box">
+                <h2><i class="fas fa-tools"></i> Maintenance Recommendations</h2>
+                <div class="recommendations-list" id="recommendationsList">
+                    <div class="recommendation-item info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Select a machine to see recommendations</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card full-width machine-details-table">
+                <h2>Machine Status Overview</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Machine ID</th>
+                                <th>Status</th>
+                                <th>Anomaly Score</th>
+                                <th>RUL (Cycles)</th>
+                                <th>Fail Soon</th>
+                                <th>Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="machineTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">Select a machine to view details</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            
+            <div class="card half-width">
+                <h2>Anomaly Score Over Cycles</h2>
+                <div class="chart-container">
+                    <canvas id="anomalyChart"></canvas>
+                </div>
+                <div class="chart-info" id="anomalyChartInfo">
+                    <small>No data available. Select a machine to view anomaly scores.</small>
+                </div>
+            </div>
+
+            
+            <div class="card">
+                <h2>Top Anomalies</h2>
+                <div class="anomalies-list" id="anomaliesList">
+                    <div class="anomaly-item">
+                        <span class="anomaly-cycle">No data</span>
+                        <span class="anomaly-score">--</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="card half-width">
+                <h2>Remaining Useful Life (RUL) Trend</h2>
+                <div class="chart-container">
+                    <canvas id="rulChart"></canvas>
+                </div>
+                <div class="chart-info" id="rulChartInfo">
+                    <small>No data available. Select a machine to view RUL trend.</small>
+                </div>
+            </div>
+
+            
+            <div class="card controls">
+                <h2>Controls</h2>
+                <p>Generate for all synthetic control each side standard.</p>
+                <div class="control-buttons">
+                    <button class="btn primary" onclick="refreshData()"><i class="fas fa-sync-alt"></i> Refresh Data</button>
+                    <button class="btn secondary" onclick="exportReport()"><i class="fas fa-download"></i> Export Report</button>
+                    <button class="btn secondary" onclick="resetToDefault()"><i class="fas fa-home"></i> Use Default Dataset</button>
+                </div>
+            </div>
+
+            
+            <div class="card full-width status-timeline">
+                <h2>Machine Health Status Classification</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-status healthy">Healthy</div>
+                        <div class="timeline-desc">Normal operation range (Health: 80-100)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-status warning">Warning</div>
+                        <div class="timeline-desc">Early signs of wear (Health: 60-79)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-status danger">Danger</div>
+                        <div class="timeline-desc">Maintenance required (Health: 40-59)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-status critical">Critical</div>
+                        <div class="timeline-desc">Immediate action needed (Health: 0-39)</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

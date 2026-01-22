@@ -1,0 +1,552 @@
+:root {
+    --primary-color: #2c7dbe;
+    --secondary-color: #e6f2ff;
+    --accent-color: #3498db;
+    --healthy-color: #2ecc71;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --testing-color: #9b59b6;
+    --text-color: #2c3e50;
+    --light-text: #7f8c8d;
+    --card-bg: #ffffff;
+    --border-color: #dbeafe;
+    --header-bg: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    background-color: var(--header-bg);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary-color);
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h1 i {
+    color: var(--accent-color);
+}
+
+header p {
+    color: var(--light-text);
+    font-size: 1.1rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.half-width {
+    grid-column: span 2;
+}
+
+.health-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.health-score-container {
+    margin-top: 15px;
+}
+
+.health-score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.health-label {
+    color: var(--light-text);
+    margin-top: 5px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: var(--secondary-color);
+    border-radius: 6px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.status-dot.healthy {
+    background-color: var(--healthy-color);
+}
+
+.status-dot.warning {
+    background-color: var(--warning-color);
+}
+
+.status-dot.danger {
+    background-color: var(--danger-color);
+}
+
+.machine-selector-container {
+    margin-bottom: 15px;
+}
+
+.machine-selector-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.machine-selector {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: white;
+}
+
+.machine-details p {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.asset-section {
+    margin-bottom: 15px;
+}
+
+.asset-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.asset-section p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.healthy {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--healthy-color);
+}
+
+.status-badge.warning {
+    background-color: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.status-badge.danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.anomalies-list {
+    margin-top: 15px;
+}
+
+.anomaly-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.anomaly-item:last-child {
+    border-bottom: none;
+}
+
+.anomaly-cycle {
+    font-size: 0.9rem;
+}
+
+.anomaly-score {
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.anomaly-score.warning {
+    background-color: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.anomaly-score.danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.maintenance-recommendations {
+    background-color: rgba(231, 76, 60, 0.05);
+    border-left: 4px solid var(--danger-color);
+}
+
+.recommendation {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.recommendation i {
+    color: var(--danger-color);
+    font-size: 1.2rem;
+    margin-top: 3px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn.secondary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+}
+
+.status-timeline {
+    background-color: var(--secondary-color);
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.timeline-item {
+    text-align: center;
+    flex: 1;
+}
+
+.timeline-status {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.timeline-status.healthy {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--healthy-color);
+}
+
+.timeline-status.warning {
+    background-color: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.timeline-status.testing {
+    background-color: rgba(155, 89, 182, 0.2);
+    color: var(--testing-color);
+}
+
+.timeline-status.danger {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.timeline-desc {
+    font-size: 0.9rem;
+    color: var(--light-text);
+}
+
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .half-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .half-width {
+        grid-column: 1;
+    }
+}
+
+.recommendations-box {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    
+}
+
+.recommendations-list {
+    margin-top: 15px;
+}
+
+.recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color); 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.recommendation-item i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.recommendation-item span {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+
+.recommendation-item.critical {
+    border-left: 4px solid var(--danger-color);
+    background-color: rgba(231, 76, 60, 0.08);
+}
+
+.recommendation-item.critical i {
+    color: var(--danger-color);
+}
+
+.recommendation-item.warning {
+    border-left: 4px solid var(--warning-color);
+    background-color: rgba(243, 156, 18, 0.08);
+}
+
+.recommendation-item.warning i {
+    color: var(--warning-color);
+}
+
+.recommendation-item.info {
+    border-left: 4px solid var(--healthy-color);
+    background-color: rgba(46, 204, 113, 0.08);
+}
+
+.recommendation-item.info i {
+    color: var(--healthy-color);
+}
+
+
+.health-summary,
+.machine-status,
+.recommendations-box {
+    grid-column: span 1;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .health-summary,
+    .machine-status,
+    .recommendations-box {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .health-summary,
+    .machine-status,
+    .recommendations-box {
+        grid-column: 1;
+    }
+}
+
+.upload-section {
+    background-color: var(--card-bg);
+    margin-bottom: 20px;
+}
+
+.upload-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-top: 15px;
+}
+
+.upload-area {
+    flex: 1;
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: var(--secondary-color);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.upload-area.dragover {
+    border-color: var(--primary-color);
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.upload-area i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.upload-area p {
+    margin-bottom: 15px;
+    color: var(--light-text);
+}
+
+.upload-info {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+}
+
+.upload-info p {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.upload-status {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    display: none;
+}
+
+.upload-status.success {
+    background-color: rgba(46, 204, 113, 0.1);
+    border: 1px solid var(--healthy-color);
+    color: var(--healthy-color);
+    display: block;
+}
+
+.upload-status.error {
+    background-color: rgba(231, 76, 60, 0.1);
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    display: block;
+}
+
+.upload-status.info {
+    background-color: rgba(52, 152, 219, 0.1);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    display: block;
+}
