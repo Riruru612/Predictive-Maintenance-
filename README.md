@@ -73,16 +73,16 @@ Note: Trained model files may be excluded from the public repository and can be 
     python -m venv venv
 2. **Activate the Virtual Environment**
 
-Windows
+**Windows** 
 venv\Scripts\activate
 
-macOS/Linux
+**macOS/Linux**
 source venv/bin/activate
 
 3. **Install Dependencies**
 pip install -r requirements.txt
 
-Running the Application
+**Running the Application**
 
 4. **Start the Flask Server**
 
@@ -94,7 +94,7 @@ python app.py
 
     http://127.0.0.1:5001
 
-Application Usage
+## Application Usage
 
 1. **Preloaded Dataset**
 	•	The application loads with a default NASA C-MAPSS dataset
