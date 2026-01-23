@@ -1,16 +1,16 @@
-TurboScan: Predictive Maintenance System
+## TurboScan: Predictive Maintenance System
 
-NASA C-MAPSS Dataset Based Intelligent Maintenance Platform
+# NASA C-MAPSS Dataset Based Intelligent Maintenance Platform
 
-Overview
+## Overview
 
-TurboScan is an end-to-end Predictive Maintenance (PdM) web application built using machine learning and deep learning techniques on the NASA C-MAPSS dataset. The system enables users to analyze machine health, predict failures, estimate Remaining Useful Life (RUL), detect anomalies, and receive maintenance recommendations — all through an interactive web interface.
+TurboScan is an end-to-end **Predictive Maintenance (PdM)** web application built using **machine learning and deep learning techniques on the NASA C-MAPSS dataset**. The system enables users to analyze **machine health, predict failures, estimate Remaining Useful Life (RUL), detect anomalies, and receive maintenance recommendations** — all through an interactive web interface.
 
 The application supports both preloaded datasets and custom dataset uploads, automatically extracting machine IDs and allowing users to analyze each machine individually.
 
 
 
-Key Capabilities
+## Key Capabilities
 	•	Automatic detection of all machine/unit IDs from uploaded datasets
 	•	Machine-wise health monitoring and analysis
 	•	Remaining Useful Life (RUL) prediction
@@ -21,7 +21,7 @@ Key Capabilities
 
 
 
-Tech Stack
+## Tech Stack
 	•	Backend: Python, Flask
 	•	Machine Learning: XGBoost, DBSCAN
 	•	Deep Learning: LSTM
@@ -31,7 +31,7 @@ Tech Stack
 
 
 
-Models Used
+## Models Used
 	•	RUL Prediction: LSTM Neural Network
 	•	Failure Prediction: XGBoost Classifier
 	•	Anomaly Detection: Statistical Analysis with DBSCAN
@@ -42,7 +42,7 @@ Models Used
 
 
 
-Project Structure
+## Project Structure
 
 project/
 ├── app.py
@@ -65,13 +65,13 @@ project/
 
 Note: Trained model files may be excluded from the public repository and can be generated using the provided notebooks.
 
-⸻
 
-Setup Instructions
 
-1. Create a Virtual Environment
+## Setup Instructions
+
+1. **Create a Virtual Environment**
     python -m venv venv
-2. Activate the Virtual Environment
+2. **Activate the Virtual Environment**
 
 Windows
 venv\Scripts\activate
@@ -79,16 +79,16 @@ venv\Scripts\activate
 macOS/Linux
 source venv/bin/activate
 
-3. Install Dependencies
+3. **Install Dependencies**
 pip install -r requirements.txt
 
 Running the Application
 
-4. Start the Flask Server
+4. **Start the Flask Server**
 
 python app.py
 
-5. Access the Application
+5. **Access the Application**
 	•	Open a web browser
 	•	Navigate to:
 
@@ -96,7 +96,7 @@ python app.py
 
 Application Usage
 
-1. Preloaded Dataset
+1. **Preloaded Dataset**
 	•	The application loads with a default NASA C-MAPSS dataset
 	•	Automatically extracts all machine/unit IDs
 	•	Use the machine selector dropdown to switch between machines
@@ -107,9 +107,9 @@ Application Usage
 	•	Anomaly status
 	•	Maintenance recommendations
 
-⸻
 
-2. Upload Custom Dataset
+
+2. **Upload Custom Dataset**
 	•	Navigate to the Upload Dataset section
 	•	Upload dataset files in NASA C-MAPSS format
 	•	Supported format:
@@ -122,7 +122,7 @@ Application Usage
 	•	Users can analyze each machine individually
 
 
-Features Summary
+**Features Summary**
 	•	Real-time machine health monitoring
 	•	Remaining Useful Life (RUL) prediction
 	•	Failure probability estimation
@@ -132,12 +132,12 @@ Features Summary
 
 
 
-Stopping the Application
+**Stopping the Application**
 	•	Press Ctrl + C in the terminal
 	•	Deactivate the virtual environment:
 
 deactivate
 
-Dataset Reference
+**Dataset Reference**
 
 This project uses the NASA C-MAPSS Turbofan Engine Degradation Dataset, widely used for predictive maintenance research and benchmarking.
