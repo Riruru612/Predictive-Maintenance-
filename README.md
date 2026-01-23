@@ -44,24 +44,9 @@ The application supports both preloaded datasets and custom dataset uploads, aut
 
 ## Project Structure
 
-project/
-├── app.py
-├── models/
-│   ├── rul_lstm_model.pkl
-│   ├── failsoon_xgb.pkl
-│   ├── anomaly_pipeline.pkl
-│   ├── training_scaler.pkl
-│   └── threshold.pkl
-├── Dataset/
-│   ├── train_FD001.txt
-│   ├── test_FD001.txt
-│   └── RUL_FD001.txt
-├── templates/
-│   └── index.html
-├── static/
-│   ├── css/
-│   └── js/
-└── requirements.txt
+The project is organized in a modular and production-style manner to clearly separate application logic, machine learning assets, frontend components, and dependencies. The app.py file serves as the main entry point of the application, handling request routing, model inference, and interaction between the backend logic and the web interface. The models/ directory contains all trained machine learning and deep learning artifacts, including the LSTM model for Remaining Useful Life (RUL) prediction, the XGBoost model for failure prediction, the anomaly detection pipeline, feature scaling objects, and threshold configurations used during inference.
+
+The Dataset/ directory holds the NASA C-MAPSS dataset files used for training and evaluation, including training data, test data, and ground truth RUL values. The templates/ folder contains the index.html file, which defines the structure of the web interface rendered by Flask, while the static/ directory stores all frontend assets such as CSS stylesheets and JavaScript files used to enhance the user interface and interactivity. Finally, the requirements.txt file lists all Python dependencies required to run the application, ensuring reproducibility and easy environment setup across different systems.
 
 Note: Trained model files may be excluded from the public repository and can be generated using the provided notebooks.
 
